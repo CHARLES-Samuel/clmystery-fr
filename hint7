@@ -1,6 +1,6 @@
-In order to actually get information about vehicles that might match our description,
-we need to get multiple lines AROUND each match.  We can use the -A, -B, or -C option with grep:
+Pour obtenir concrètement des informations sur les véhicules susceptibles de correspondre à notre description,
+nous devons récupérer plusieurs lignes AUTOUR de chaque correspondance. Nous pouvons utiliser l'option -A, -B ou -C avec grep :
 
 	grep -A 5 "L337" mystery/vehicles
 
-This will match the license plates that contain "L337" and, for each match, show us the five lines AFTER it.
+Cela trouvera les plaques d'immatriculation contenant "L337" et, pour chaque correspondance, nous affichera les cinq lignes SUIVANTES.

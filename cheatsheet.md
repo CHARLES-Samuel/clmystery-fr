@@ -1,148 +1,148 @@
-Playing with text on the command line
-=====================================
+Manipuler du texte en ligne de commande
+=======================================
 
-The command line (also known as the command line interface, or CLI, or sometimes the terminal), is a plain text-based interface for executing commands on a computer.  If you've ever seen a movie about hackers from the 1980s, like *WarGames*, where they stare at a prompt on a black screen and type in commands one at a time, it's basically that.
+La ligne de commande (aussi appelée interface en ligne de commande, CLI, ou parfois terminal) est une interface purement textuelle permettant d'exécuter des commandes sur un ordinateur. Si vous avez déjà vu un film de hackers des années 1980, comme *WarGames*, où l'on fixe une invite de commande sur un écran noir en tapant des commandes une par une, c'est exactement cela.
 
-You have a prompt, and you can type in a command and hit 'Enter' to execute it.  An example command would be:
+Vous disposez d'une invite de commande (prompt), et vous pouvez taper une commande puis appuyer sur « Entrée » pour l'exécuter. Voici un exemple de commande :
 
 	touch newfile.txt
 
-This command will create a file called `newfile.txt`.
+Cette commande créera un fichier nommé `newfile.txt`.
 
-How to access the command line
-------------------------------
+Comment accéder à la ligne de commande
+--------------------------------------
 
-**Mac OS X:** Go to /Applications/Utilities and click on "Terminal" or search for "Terminal" in Spotlight.
+**Mac OS X :** Allez dans /Applications/Utilities et cliquez sur « Terminal », ou recherchez « Terminal » dans Spotlight.
 
-**Desktop Linux:** You can search for the "Terminal" application from the Dash.  Let's be honest, though, if you're running Linux, you probably don't need this tutorial.
+**Linux (bureau) :** Vous pouvez rechercher l'application « Terminal » dans le menu d'applications. Mais soyons honnêtes : si vous utilisez Linux, vous n'avez probablement pas besoin de ce tutoriel.
 
-**Windows:** Windows is a bit of a special case.  If you go to the Start Menu and click "Run", and then type "cmd" and hit enter, it will open the Windows version of the command line.  Unfortunately, the Windows version of the command line kind of has its own system, so for the purposes of following these examples, you'll want to install Cygwin, which will allow you to mimic a Linux-style command line:
+**Windows :** Windows est un cas un peu particulier. Si vous ouvrez le menu Démarrer, cliquez sur « Exécuter », puis tapez « cmd » et appuyez sur Entrée, cela ouvrira la version Windows de la ligne de commande. Malheureusement, la ligne de commande Windows fonctionne selon son propre système ; pour suivre ces exemples, vous voudrez donc installer Cygwin (ou WSL / Git Bash), qui vous permettra de disposer d'une ligne de commande de style Linux :
 
 http://www.cygwin.com/
 
-A little more detail
---------------------
+Un peu plus de détails
+---------------------
 
-Commands generally take the format:
+Les commandes suivent généralement ce format :
 
-	[name of the command] [option] [option] [option] ...
+	[nom de la commande] [option] [option] [option] ...
 
-The prompt will also show what directory you're currently sitting in.  Whenever you execute a command, you do it from a particular directory.  This matters because when you execute a command that involves a filename or a directory name, you can specify it one of two ways:
+L'invite de commande indique également dans quel répertoire vous vous trouvez actuellement. Chaque fois que vous exécutez une commande, vous le faites depuis un répertoire précis. C'est important car lorsque vous exécutez une commande impliquant un nom de fichier ou de répertoire, vous pouvez l'indiquer de deux façons :
 
-#### Relative Paths
+#### Chemins relatifs
 
-Specifying a file or directory as a relative path means you are specifying where it sits relative to the directory you're in.  For example, let's say you're in the `videos` subdirectory of the `files` directory.  You'll see this prompt:
-
-	/files/videos$
-
-If you execute a command like `touch newfile.txt`, it will create `newfile.txt` inside the current directory.  Relative paths don't start with a slash.
-
-#### Absolute Paths
-
-Specifying a file or directory as an absolute path means you are specifying where it sits on the computer in absolute terms, starting from the top level.  For example, let's say you're in the `videos` subdirectory of the `files` directory again.
+Indiquer un fichier ou un répertoire par un chemin relatif signifie que vous précisez où il se situe par rapport au répertoire dans lequel vous vous trouvez. Par exemple, supposons que vous soyez dans le sous-répertoire `videos` du répertoire `files`. Vous verrez cette invite :
 
 	/files/videos$
 
-If you execute a command like `touch /files/music/newfile.txt`, it will create `newfile.txt` inside a different folder, the `music` subfolder of the `files` folder.  *Absolute paths start with a slash.*
+Si vous exécutez une commande comme `touch newfile.txt`, elle créera `newfile.txt` à l'intérieur du répertoire courant. Les chemins relatifs ne commencent pas par une barre oblique (`/`).
 
-If you use an absolute path, the command will do the same thing no matter what directory you execute it from.
+#### Chemins absolus
 
-So these two commands will have the same result from the `/files/videos` directory:
+Indiquer un fichier ou un répertoire par un chemin absolu signifie que vous précisez où il se situe sur l'ordinateur de manière absolue, en partant de la racine. Par exemple, supposons que vous soyez de nouveau dans le sous-répertoire `videos` du répertoire `files`.
+
+	/files/videos$
+
+Si vous exécutez une commande comme `touch /files/music/newfile.txt`, elle créera `newfile.txt` dans un autre dossier, le sous-dossier `music` du dossier `files`. *Les chemins absolus commencent par une barre oblique (`/`).*
+
+Si vous utilisez un chemin absolu, la commande fera exactement la même chose quel que soit le répertoire depuis lequel vous l'exécutez.
+
+Ainsi, ces deux commandes auront le même résultat depuis le répertoire `/files/videos` :
 
 	/files/videos$ rm video.mp4
-	(This will delete the file `video.mp4` from the current directory)
+	(Ceci supprimera le fichier `video.mp4` du répertoire courant)
 
 	/files/videos$ rm /files/videos/video.mp4
-	(This will delete `video.mp4` from the /files/videos/ directory, which happens to be the current directory)
+	(Ceci supprimera `video.mp4` du répertoire /files/videos/, qui se trouve être le répertoire courant)
 
-The same two commands will not have the same result if you are in a different directory:
+Ces deux mêmes commandes n'auront pas le même résultat si vous vous trouvez dans un autre répertoire :
 
 	/files/text$ rm video.mp4
-	(This will try to delete the file video.mp4 from the 'text' subdirectory instead, because that's the current directory)
+	(Ceci essaiera de supprimer le fichier video.mp4 du sous-répertoire 'text' à la place, car c'est le répertoire courant)
 
 	/files/text$ rm /files/videos/video.mp4
-	(This will delete the file from the /files/videos/ directory, even though it isn't the current directory)
+	(Ceci supprimera le fichier du répertoire /files/videos/, même si ce n'est pas le répertoire courant)
 
-Remember:
+À retenir :
 
-**Starting a path with a slash** means you want to give the entire path and ignore what directory you're currently in.
-**Not starting a path with a slash** means you want to give the path starting from the directory you're in.
+**Commencer un chemin par une barre oblique (`/`)** signifie que vous donnez le chemin complet en ignorant le répertoire où vous êtes actuellement.
+**Ne pas commencer un chemin par une barre oblique** signifie que vous donnez le chemin à partir du répertoire où vous êtes actuellement.
 
-If you're ever unsure of what directory you're in, you can use the `pwd` (Print Working Directory) command to get the absolute path of the current directory.
+Si vous avez un doute sur le répertoire dans lequel vous vous trouvez, vous pouvez utiliser la commande `pwd` (Print Working Directory) pour obtenir le chemin absolu du répertoire courant.
 
 	~$ pwd
 	/Users/Noah
 
-File Patterns
--------------
+Motifs de fichiers (jokers / wildcards)
+---------------------------------------
 
-In most cases when you have to specify a file name or directory name, you can also specify a general **pattern** that might match multiple files.  There are lots of ins and outs with this, but the most basic version is using the asterisk (*), which matches anything.  It's also known as a wildcard.
+Dans la plupart des cas où vous devez indiquer un nom de fichier ou de répertoire, vous pouvez aussi spécifier un **motif** général susceptible de correspondre à plusieurs fichiers. Il existe de nombreuses subtilités, mais la version la plus simple consiste à utiliser l'astérisque (*), qui correspond à n'importe quoi. C'est ce qu'on appelle un joker (wildcard).
 
-	Delete any file in the current directory
+	Supprimer tous les fichiers du répertoire courant
 	/files$ rm *
 
-	Delete any file that ends in '.txt'
+	Supprimer tous les fichiers se terminant par '.txt'
 	/files$ rm *.txt
 
-	Delete any file that starts with 'data'
+	Supprimer tous les fichiers commençant par 'data'
 	/files$ rm data*
 
-Navigating
-----------
+Naviguer
+--------
 
-The two core commands for navigating what directory the prompt is in are `cd` and `ls`.
+Les deux commandes principales pour naviguer dans les répertoires depuis l'invite sont `cd` et `ls`.
 
-`cd` is a command to change the current directory, and must be followed by a directory you want to change to.  You can supply an absolute or relative path.
+`cd` est une commande permettant de changer de répertoire courant, et doit être suivie du répertoire vers lequel vous souhaitez aller. Vous pouvez fournir un chemin absolu ou relatif.
 
-	This will put you in /files/videos
+	Ceci vous placera dans /files/videos
 	/files$ cd videos	
 	/files/videos$
 
-	This will put you in /videos, and then the vines subdirectory
+	Ceci vous placera dans /videos, puis dans le sous-répertoire vines
 	/files$ cd /videos
 	/videos$ cd vines
 	/videos/vines$
 
-You can jump multiple levels at once if you want.
+Vous pouvez descendre de plusieurs niveaux d'un coup si vous le souhaitez.
 
-	This will put you in /files/videos/short
+	Ceci vous placera dans /files/videos/short
 	/files$ cd videos/short
 
-You can use `cd ..` to move up one level to the parent directory.
+Vous pouvez utiliser `cd ..` pour remonter d'un niveau vers le répertoire parent.
 
-	This will put you in /files
+	Ceci vous placera dans /files
 	/files/videos$ cd ..
 
-`ls` will list the files in the current directory.  It's helpful for figuring out where you are, what files exist, and what subfolders exist.
+`ls` liste les fichiers présents dans le répertoire courant. C'est très utile pour savoir où vous êtes, quels fichiers existent et quels sous-dossiers sont présents.
 
 	/photos$ ls	
 	thumbnails  photo1.jpg  photo2.jpg
 
-Using `ls -l` will print the list vertically, with lots of other extra information about the file size, permissions, and last modified date:
+Utiliser `ls -l` affichera la liste verticalement, avec de nombreuses informations supplémentaires sur la taille des fichiers, les permissions et la date de dernière modification :
 
 	/photos$ ls -l
 	-rw-rw-r-- 1 noah noah 58133 Oct 22 17:13 photo1.jpg
 	-rw-rw-r-- 1 noah noah 75640 Oct 22 17:13 photo2.jpg
 	drwxrwxr-x 2 noah noah 4096  Oct 22 17:13 thumbnails
 
-When typing in a directory or file name, you can hit the 'Tab' key to autocomplete if it's possible.  For example, in the /photos folder, if you type in:
+Lorsque vous tapez un nom de répertoire ou de fichier, vous pouvez appuyer sur la touche « Tab » pour l'autocompléter si c'est possible. Par exemple, dans le dossier /photos, si vous tapez :
 
 	/photos$ cd thu
 
-and hit 'Tab,' it will fill in the rest and show you:
+et que vous appuyez sur « Tab », cela complétera le reste et vous affichera :
 
 	/photos$ cd thumbnails
 
-However, if there is more than possible file/directory that matches what you've typed so far, it won't work.  If you type:
+En revanche, si plusieurs fichiers ou répertoires correspondent à ce que vous avez tapé jusqu'ici, cela ne complétera pas tout de suite. Si vous tapez :
 
 	/photos$ rm pho
 
-and hit 'Tab,' nothing will happen because you could be on your way to `photo1.jpg` OR `photo2.jpg`.
+et que vous appuyez sur « Tab », rien ne se passera car vous pourriez vouloir taper `photo1.jpg` OU `photo2.jpg`.
 
-Command Output
---------------
+Sortie des commandes
+--------------------
 
-The commands we're going to talk about all output their results as text.  When you execute the command by hitting 'Enter', it will print out a bunch of output on extra lines below the prompt. For example, `head [file]` will print out the first 10 lines of a file.
+Les commandes que nous allons voir affichent toutes leurs résultats sous forme de texte. Lorsque vous exécutez une commande en appuyant sur « Entrée », elle affiche des lignes de résultat sous l'invite. Par exemple, `head [fichier]` affichera les 10 premières lignes d'un fichier.
 	
 	/files$ head names.txt
 	Dan Sinker
@@ -157,202 +157,202 @@ The commands we're going to talk about all output their results as text.  When y
 	Stijn Debrouwere
 	/files$
 
-Notice that after it prints out its output, it goes back to giving you a fresh prompt.  Getting the output printed out to you in this fashion is useful if you're just poking around, but often you want to do one of two things: **send the output to a file**, or **send the output to another command as an input**.
+Remarquez qu'après avoir affiché son résultat, la ligne de commande vous rend une nouvelle invite. Afficher la sortie ainsi est pratique quand vous explorez rapidement, mais souvent vous voudrez faire l'une de ces deux choses : **envoyer la sortie dans un fichier**, ou **envoyer la sortie à une autre commande en entrée**.
 
-### Sending the output to a file
+### Envoyer la sortie dans un fichier
 
-You can send the output to a new file this way:
+Vous pouvez envoyer la sortie vers un nouveau fichier de cette façon :
 
 	/files$ head names.txt > first10names.txt
 
-If first10names.txt doesn't exist, it will be created.  If it already exists, it will be overwritten.
+Si first10names.txt n'existe pas, il sera créé. S'il existe déjà, il sera écrasé.
 
-You can append the output to the end of an existing file this way:
+Vous pouvez ajouter la sortie à la fin d'un fichier existant de cette façon :
 
 	/files$ head names.txt >> allnames.txt
 
-This will add the output as 10 new lines at the end of allnames.txt.
+Cela ajoutera les 10 nouvelles lignes de sortie à la fin de allnames.txt.
 
-### Sending the output to another command as an input
+### Envoyer la sortie vers une autre commande en entrée
 
-You can send the output to another command using the pipe symbol (|).  The `grep` command searches through some text for matches (more on this later), so you could do this to get the first 10 lines of a file, and then search for "Steve" within those 10 lines:
+Vous pouvez envoyer la sortie vers une autre commande à l'aide du symbole pipe (`|`). La commande `grep` recherche des correspondances dans un texte (nous y reviendrons plus bas) ; vous pouvez donc combiner les deux pour récupérer les 10 premières lignes d'un fichier, puis y chercher « Steve » :
 
 	/files$ head names.txt | grep "Steve"
 
-This is basically the same as doing this:
+Cela revient essentiellement à faire ceci :
 
 	/files$ head names.txt > temporaryfile.txt
 	/files$ grep "Steve" temporaryfile.txt
 
-But instead of first sending the output to a file and then running the second command on that file, you pipe the output directly from the first command into the second.  You can chain as many of these together as you want:
+Mais au lieu d'écrire d'abord la sortie dans un fichier puis d'exécuter la seconde commande sur ce fichier, vous transmettez directement la sortie de la première commande à la seconde via le pipe. Vous pouvez en enchaîner autant que vous voulez :
 
 	/files$ grep "United States" addresses.csv | grep "California" | head
 
-This would search the file addresses.csv for lines that contain the phrase "United States", then search the results for lines that contain the word "California", and then print out the first 10 of those matches.
+Cette commande cherchera dans le fichier addresses.csv les lignes contenant l'expression « United States », puis cherchera parmi ces résultats les lignes contenant le mot « California », et enfin affichera les 10 premières correspondances.
 
 Grep
 ----
 
-The `grep` command will let you search a file (or multiple files) for a phrase.  By default, it will print out each line that matches your search.
+La commande `grep` vous permet de rechercher une expression dans un fichier (ou plusieurs fichiers). Par défaut, elle affiche chaque ligne qui correspond à votre recherche.
 
-Print out lines that contain the word "darkwing":
+Afficher les lignes contenant le mot « darkwing » :
 
 	/files$ grep "darkwing" famousducks.txt
 
-Same as above, but the search is case-insensitive:
+Même chose, mais sans tenir compte des majuscules/minuscules :
 
 	/files$ grep -i "darkwing" famousducks.txt
 
-Find matches for the exact *word* "Donald" in a file - words that contain "Donald," like "McDonald," won't count:
+Trouver les correspondances pour le *mot* exact « Donald » dans un fichier — les mots contenant « Donald », comme « McDonald », ne seront pas retenus :
 
 	grep -w "Donald" famousducks.txt
 
-Find matches for "McDuck" in every file in the current directory:
+Trouver les correspondances pour « McDuck » dans tous les fichiers du répertoire courant :
 
 	grep "McDuck" *
 
-Find matches for "McDuck" in every file in the current directory AND every subdirectory, all the way down:
+Trouver les correspondances pour « McDuck » dans tous les fichiers du répertoire courant ET de tous ses sous-répertoires, récursivement :
 
 	grep -r "McDuck" *
 
-For each match of "Howard", print out that line AND the 4 lines after it (5 lines total):
+Pour chaque occurrence de « Howard », afficher cette ligne ET les 4 lignes suivantes (5 lignes au total) :
 
 	grep -A 4 "Howard" famousducks.txt
 
-For each match of "Howard", print out that line AND the 4 lines before it (5 lines total):
+Pour chaque occurrence de « Howard », afficher cette ligne ET les 4 lignes précédentes (5 lignes au total) :
 
 	grep -B 4 "Howard" famousducks.txt
 
-For each match of "Howard", print out that line AND the 4 lines before it AND the 4 lines after it (9 lines total):
+Pour chaque occurrence de « Howard », afficher cette ligne ET les 4 lignes précédentes ET les 4 lignes suivantes (9 lignes au total) :
 
 	grep -C 4 "Howard" famousducks.txt
 
-Instead of printing out the matching lines themselves, print out the filenames that match your search:
+Au lieu d'afficher les lignes correspondantes elles-mêmes, afficher les noms des fichiers contenant une correspondance :
 
 	grep -l "Daffy" *
 
-Just get the number of matches:
+Obtenir uniquement le nombre de correspondances :
 
 	grep -c "Daffy" *
 
-Show line numbers along with the matching lines:
+Afficher les numéros de ligne en même temps que les lignes correspondantes :
 
 	grep -n "Daffy" famousducks.txt
 
 Cat
 ---
 
-The `cat` command will combine multiple files together. This will print three files in a row, as if they were one file:
+La commande `cat` permet de concaténer plusieurs fichiers ensemble. Ceci affichera trois fichiers à la suite, comme s'ils n'en formaient qu'un :
 
 	cat turkey.txt duck.txt chicken.txt
 
-Remember that this will just print the output into your terminal.  More likely, you want to create a new file that combines them:
+N'oubliez pas que cela ne fait qu'afficher le résultat dans votre terminal. Le plus souvent, vous voudrez créer un nouveau fichier qui les réunit :
 
 	cat turkey.txt duck.txt chicken.txt > turducken.txt
 
-turducken.txt will contain all of the lines in turkey.txt, followed by all of the lines in duck.txt, followed by all of the lines in chicken.txt.
+turducken.txt contiendra toutes les lignes de turkey.txt, suivies de toutes les lignes de duck.txt, suivies de toutes les lignes de chicken.txt.
 
-If you want to combine ALL of the files in a directory, you can use a wildcard:
+Si vous voulez combiner TOUS les fichiers d'un répertoire, vous pouvez utiliser un joker :
 
 	cat * > allfilescombined.txt
 
 Head
 ----
 
-The `head` command will print out the first 10 lines of a file:
+La commande `head` affiche les 10 premières lignes d'un fichier :
 
 	/files$ head names.txt
 
-You can also specify a different number of lines.  This will print out the first 15 lines of a file:
+Vous pouvez aussi préciser un nombre de lignes différent. Ceci affichera les 15 premières lignes d'un fichier :
 
 	/files$ head -n 15 names.txt
 
-Or, if you want to print all the file but leave out the LAST 15 lines, you can give a negative number:
+Ou, si vous voulez afficher tout le fichier sauf les 15 DERNIÈRES lignes, vous pouvez passer un nombre négatif :
 
 	/files$ head -n -15 names.txt
 
-One of the nice uses of head is to quickly peek inside a large text file to see what's in it without having to wait for a text editor to load it.  This becomes a big deal when you're talking about a 1 GB file!
+L'un des grands intérêts de `head` est de jeter rapidement un coup d'œil dans un gros fichier texte sans attendre qu'un éditeur de texte le charge. C'est particulièrement précieux lorsqu'il s'agit d'un fichier de 1 Go !
 
 Tail
 ----
 
-The `tail` command is the reverse of head.  It will print out the last 10 lines of a file:
+La commande `tail` est l'inverse de `head`. Elle affiche les 10 dernières lignes d'un fichier :
 
 	/files$ tail names.txt
 
-This will print out the last 15 lines of a file:
+Ceci affichera les 15 dernières lignes d'un fichier :
 
 	/files$ tail -n 15 names.txt
 
-Or, if you want to print all the file but leave out the FIRST 15 lines, you can add a plus sign:
+Ou, si vous voulez afficher tout le fichier en sautant les 15 PREMIÈRES lignes, vous pouvez ajouter un signe plus :
 
 	/files$ tail -n +16 names.txt
 
-This is helpful if you want to, say, remove a header row from a CSV file:
+C'est très pratique par exemple pour supprimer la ligne d'en-tête d'un fichier CSV :
 
 	/files$ tail -n +2 names.txt > names-no-header.txt
 
-Miscellaneous
--------------
+Divers
+------
 
-If you just want to print out the entire contents of a file into your terminal, you can use `cat` and not combine it with anything.  This is sort of against the whole point of `cat`, but is a handy trick.
+Si vous souhaitez simplement afficher tout le contenu d'un fichier dans votre terminal, vous pouvez utiliser `cat` sans le combiner avec quoi que ce soit. C'est un peu détourné par rapport à son usage premier, mais c'est une astuce très pratique.
 
 	/files$ cat address.txt
 	1600 Pennsylvania Avenue
 	Washington, DC 20500
 
-If you want to get serious and open a file in a text editor that comes built in to your terminal, you can try `nano`:
+Si vous voulez passer aux choses sérieuses et ouvrir un fichier dans un éditeur de texte intégré au terminal, vous pouvez essayer `nano` :
 
 	/files$ nano address.txt
 
-How many lines are in names.txt?
+Combien de lignes contient names.txt ?
 
 	/files$ wc -l names.txt
 	18
 
-Regular expressions
--------------------
+Expressions régulières
+----------------------
 
-When using something like `grep` to search, you can search for a simple term with only letters, numbers, and spaces.  But if you want to search for a pattern, you can use what's called a **regular expression**.  Regular expressions use special characters to represent patterns, like "any number," "any letter," "X or Y," "at least three lowercase letters," and so on.
+Lorsque vous faites une recherche avec `grep`, vous pouvez chercher un terme simple contenant uniquement des lettres, des chiffres et des espaces. Mais si vous voulez rechercher un motif plus général, vous pouvez utiliser ce qu'on appelle une **expression régulière** (regex). Les expressions régulières utilisent des caractères spéciaux pour représenter des motifs, comme « n'importe quel chiffre », « n'importe quelle lettre », « X ou Y », « au moins trois lettres minuscules », etc.
 
-We won't worry about the ins and outs for now, but one useful operator is the period (.).  In regular expression-ese, this means "One of any character."  So you can search for something like:
+Nous n'allons pas entrer dans tous les détails pour l'instant, mais un opérateur très utile est le point (`.`). En langage d'expression régulière, il signifie « un caractère quelconque ». Vous pouvez donc chercher par exemple :
 
 	/files$ grep -i "car.s" dictionary.txt
 
-This would match words like `cards`,`carts`,`cares`, and so on.  It would also match the middle of the phrase "scar story" (CAR S) because "any character" means ANY character, including a space or a punctuation mark.
+Cela trouvera des mots comme `cards`, `carts`, `cares`, etc. Cela correspondrait aussi au milieu de l'expression « scar story » (CAR S), car « n'importe quel caractère » signifie VRAIMENT n'importe quel caractère, y compris une espace ou un signe de ponctuation.
 
-One more example:
+Un autre exemple :
 
 	/files$ grep -i ".e.st" dictionary.txt
 
-This would match things like `least`,`beast`, and `heist`.
+Cela trouvera des mots comme `least`, `beast` et `heist`.
 
-More than one way to skin a cat
-------------------------------
+Plusieurs façons d'arriver au même résultat
+------------------------------------------
 
-There are often lots of equally legitimate commands or combinations of commands to achieve the same purpose.
+Il existe souvent plusieurs commandes ou combinaisons de commandes tout aussi valables pour atteindre le même objectif.
 
-Example:
+Exemple :
 
 	/files$ head -n 12 names.txt | tail -n 5
-	(Print out the first 12 lines, and then print out the last 5 lines of that)
+	(Affiche les 12 premières lignes, puis les 5 dernières lignes de cet extrait)
 
-	is the same as
+	revient au même que
 
 	/files$ tail -n +8 names.txt | head -n 5
-	(Print out everything starting with line 8, then print the first 5 lines of that)
+	(Affiche tout à partir de la ligne 8, puis les 5 premières lignes de cet extrait)
 
-	is pretty much the same as:
+	ce qui revient pratiquement au même que :
 
 	/files$ tail -n +8 names.txt > temporaryfile.txt
 	/files$ head -n 5 temporaryfile.txt
 	/files$ rm temporaryfile.txt
-	(Save everything starting with line 8 to a temporary file, then print the first 5 lines of that, then delete the temporary file)
+	(Enregistre tout à partir de la ligne 8 dans un fichier temporaire, affiche les 5 premières lignes de ce fichier, puis supprime le fichier temporaire)
 
 ---
 
-## Questions/Comments/Suggestions ##
+## Questions / Commentaires / Suggestions ##
 Noah Veltman  
-Web: http://noahveltman.com  
-Twitter: [@veltman](http://twitter.com/veltman)  
-Email: [noah@noahveltman.com](mailto:noah@noahveltman.com)  
+Web : http://noahveltman.com  
+Twitter : [@veltman](http://twitter.com/veltman)  
+Email : [noah@noahveltman.com](mailto:noah@noahveltman.com)  

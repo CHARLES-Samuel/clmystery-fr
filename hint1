@@ -1,5 +1,5 @@
-Try poking around what's in a file by using the 'head' command:
+Essayez de jeter un œil au contenu d'un fichier en utilisant la commande 'head' :
 
   head -n 20 people
 
-This will show you the first 20 lines of the 'people' file.
+Cela affichera les 20 premières lignes du fichier 'people'.

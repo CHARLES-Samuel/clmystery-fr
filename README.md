@@ -1,5 +1,5 @@
-The Command Line Murders
-========================
+Les Meurtres en Ligne de Commande (The Command Line Murders)
+============================================================
 
 	.OOOOOOOOOOOOOOO @@                                   @@ OOOOOOOOOOOOOOOO.
 	OOOOOOOOOOOOOOOO @@                                    @@ OOOOOOOOOOOOOOOO
@@ -25,27 +25,27 @@ The Command Line Murders
 	`OOOO'       `@    aa@@       aaa"""          @a        a@     a@@@',OOOO'
 
 
-There's been a murder in Terminal City, and TCPD needs your help.
+Il y a eu un meurtre à Terminal City, et le TCPD a besoin de votre aide.
 
-To figure out whodunit, you need access to a command line.
+Pour découvrir qui est le coupable, vous aurez besoin d'un accès à une ligne de commande.
 
-Once you're ready, clone this repo, or [download it as a zip file](https://github.com/veltman/clmystery/archive/master.zip).
+Une fois prêt(e), clonez ce dépôt ou [téléchargez-le sous forme d'archive zip](https://github.com/CHARLES-Samuel/clmystery-fr/archive/master.zip).
 
-Open a Terminal, go to the location of the files, and start by reading the file 'instructions'.
+Ouvrez un Terminal, placez-vous dans le dossier contenant ces fichiers, et commencez par lire le fichier `instructions`.
 
-One way you can do this is with the command:
+Une façon de le faire est d'exécuter la commande :
 
 	cat instructions
 
-(`cat` is a command that will print the contents of the file called `instructions` for you to read.)
+(`cat` est une commande qui affiche le contenu du fichier nommé `instructions` afin que vous puissiez le lire.)
 
-To get started on how to use the command line, open cheatsheet.md or cheatsheet.pdf (from the command line, you can type 'nano cheatsheet.md').
+Pour apprendre les bases de la ligne de commande, ouvrez `cheatsheet.md` ou `cheatsheet.pdf` (depuis la ligne de commande, vous pouvez taper `nano cheatsheet.md`).
 
-Don't use a text editor to view any files except these instructions, the cheatsheet, and hints.
+N'utilisez pas d'éditeur de texte pour consulter d'autres fichiers que ces instructions, l'aide-mémoire (`cheatsheet`) et les indices (`hint*`).
 
-### Credits
+### Crédits
 
-By Noah Veltman  
-Projects: [noahveltman.com](http://noahveltman.com)  
-GitHub: [veltman](https://github.com/veltman)  
-Twitter: [@veltman](https://twitter.com/veltman)  
+Par Noah Veltman  
+Projets : [noahveltman.com](http://noahveltman.com)  
+GitHub : [veltman](https://github.com/veltman)  
+Twitter : [@veltman](https://twitter.com/veltman)  

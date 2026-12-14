@@ -1,21 +1,21 @@
-Checking Your Answer on Mac/Linux:
+Vérifier votre réponse sur Mac/Linux :
 
-  Copy and paste the following command, replace John Doe with the suspect's name you want to check, and execute it from inside the main clmystery directory:
+  Copiez et collez la commande suivante, remplacez John Doe par le nom du suspect que vous souhaitez vérifier, et exécutez-la depuis le dossier principal clmystery :
 
-  echo "John Doe" | $(command -v md5 || command -v md5sum) | grep -qif /dev/stdin encoded && echo CORRECT\! GREAT WORK, GUMSHOE. || echo SORRY, TRY AGAIN.
+  echo "John Doe" | $(command -v md5 || command -v md5sum) | grep -qif /dev/stdin encoded && echo 'CORRECT ! BEAU TRAVAIL, DÉTECTIVE.' || echo 'DÉSOLÉ, ESSAYEZ ENCORE.'
 
-Checking Your Answer on Windows:
+Vérifier votre réponse sur Windows :
 
-  Copy and paste the following command, replace John Doe with the suspect's name you want to check, and execute it from inside the main clmystery directory:
+  Copiez et collez la commande suivante, remplacez John Doe par le nom du suspect que vous souhaitez vérifier, et exécutez-la depuis le dossier principal clmystery :
 
   echo "John Doe" | $(command -v md5 || command -v md5sum)
 
-  This will give you a long code of numbers and letters. Copy and paste the following command, replace My Code with the code you got, and execute it:
+  Cela vous donnera un long code composé de chiffres et de lettres. Copiez et collez la commande suivante, remplacez Mon Code par le code obtenu, et exécutez-la :
 
-  grep -qi "My Code" encoded && echo CORRECT\! GREAT WORK, GUMSHOE. || echo SORRY, TRY AGAIN.
+  grep -qi "Mon Code" encoded && echo 'CORRECT ! BEAU TRAVAIL, DÉTECTIVE.' || echo 'DÉSOLÉ, ESSAYEZ ENCORE.'
 
-Seeing The Answer:
+Afficher la réponse :
 
-  To give up and view the correct answer, copy and paste the following command and execute it from inside the main clmystery directory:
+  Pour abandonner et afficher la bonne réponse, copiez et collez la commande suivante et exécutez-la depuis le dossier principal clmystery :
 
   echo " " && sed -n '/Z/p' encoded | tail -n 6 | cut -c 8,22,23,41 && echo " "

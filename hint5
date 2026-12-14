@@ -1,6 +1,5 @@
-"Interview" the two possible witnesses by reading the correct line from the streets they live on:
+« Interrogez » les deux témoins possibles en lisant la bonne ligne dans le fichier de la rue où ils habitent :
 
 	head -n 173 streets/Mattapan_Street | tail -n 1
 
-This will give you just line 173 of Mattapan street, because it will take first 173 lines, and then take
-the last line from those.
+Cela vous donnera uniquement la ligne 173 de Mattapan Street, car la commande prend les 173 premières lignes, puis en extrait la dernière ligne.

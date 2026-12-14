@@ -22,20 +22,20 @@ OOOOOOO'  `@@a               @@a@@   @@""           a@@   a     |@@@ OOOO3
 `OOOO'       `@    aa@@       aaa"""          @a        a@     a@@@',OOOO'
 
 
-There's been a murder in Terminal City, and TCPD needs your help.
+Il y a eu un meurtre à Terminal City, et le TCPD a besoin de votre aide.
 
-To figure out whodunit, go to the 'mystery' subdirectory and start working from there.
+Pour découvrir qui est le coupable, rendez-vous dans le sous-dossier 'mystery' et commencez votre enquête à partir de là.
 
-You'll want to start by collecting all the clues at the crime scene (the 'crimescene' file).
+Vous devriez commencer par rassembler tous les indices sur la scène de crime (le fichier 'crimescene').
 
-The officers on the scene are pretty meticulous, so they've written down EVERYTHING in their officer reports.
+Les agents sur place sont très méticuleux : ils ont absolument TOUT consigné dans leurs rapports d'intervention.
 
-Fortunately the sergeant went through and marked the real clues with the word "CLUE" in all caps.
+Heureusement, le sergent a passé les rapports en revue et a marqué les vrais indices avec le mot "CLUE" tout en majuscules.
 
-If you get stuck, open one of the hint files (from the CL, type 'cat hint1', 'cat hint2', etc.).
+Si vous êtes bloqué(e), ouvrez l'un des fichiers d'indices (depuis la ligne de commande, tapez 'cat hint1', 'cat hint2', etc.).
 
-To check your answer or find out the solution, open the file 'solution' (from the CL, type 'cat solution').
+Pour vérifier votre réponse ou découvrir la solution, ouvrez le fichier 'solution' (depuis la ligne de commande, tapez 'cat solution').
 
-To get started on how to use the command line, open cheatsheet.md or cheatsheet.pdf (from the command line, you can type 'nano cheatsheet.md').
+Pour apprendre les bases de la ligne de commande, ouvrez cheatsheet.md ou cheatsheet.pdf (depuis la ligne de commande, vous pouvez taper 'nano cheatsheet.md').
 
-Don't use a text editor to view any files except these instructions, the cheatsheet, and hints.
+N'utilisez pas d'éditeur de texte pour consulter d'autres fichiers que ces instructions, l'aide-mémoire (cheatsheet) et les indices (hint*).

@@ -1,11 +1,11 @@
-To see who was a member of several different groups, you can combine their membership lists into one and search against that.
+Pour voir qui était membre de plusieurs groupes différents, vous pouvez combiner leurs listes de membres en une seule et effectuer votre recherche dessus.
 
 	cat Fitness_Galaxy AAA United_MileagePlus | grep "John Smith"
 
-If you only want to see the number of matches, you can use grep's -c option (the c must be lowercase):
+Si vous voulez seulement voir le nombre de correspondances, vous pouvez utiliser l'option -c de grep (le c doit être en minuscules) :
 
 	cat Fitness_Galaxy AAA United_MileagePlus | grep -c "John Smith"
 
-Or you can pipe the result to 'wc -l':
+Ou vous pouvez envoyer le résultat vers 'wc -l' avec un pipe :
 
 	cat Fitness_Galaxy AAA United_MileagePlus | grep "John Smith" | wc -l

@@ -1,4 +1,4 @@
-To find a matching license plate, or a matching car, you can use grep on the 'vehicles' file:
+Pour trouver une plaque d'immatriculation ou une voiture correspondante, vous pouvez utiliser grep sur le fichier 'vehicles' :
 
 	grep "Honda" vehicles
 
@@ -6,4 +6,4 @@ To find a matching license plate, or a matching car, you can use grep on the 've
 
 	grep "L337" vehicles
 
-This doesn't give us anything useful - why not? Try using 'head' on the file to investigate its structure.
+Cela ne donne rien d'utile — pourquoi ? Essayez d'utiliser 'head' sur le fichier pour examiner sa structure.
